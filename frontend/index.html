@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>data-proxy · admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <span class="brand-name">data-proxy</span>
+    <span class="brand-tag">admin</span>
+  </div>
+  <div class="topbar-right">
+    <span id="overall" class="pill pill-idle">Checking…</span>
+    <span id="updated" class="muted small"></span>
+    <button id="refresh" type="button" class="btn btn-ghost" title="Check now">Refresh</button>
+  </div>
+</header>
+
+<main class="page">
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="tiles" aria-label="Summary">
+    <div class="tile"><span class="tile-label">Clients</span><span class="tile-value" id="t-clients">–</span><span class="tile-sub" id="t-clients-sub">&nbsp;</span></div>
+    <div class="tile"><span class="tile-label">Modules</span><span class="tile-value" id="t-modules">–</span><span class="tile-sub" id="t-modules-sub">&nbsp;</span></div>
+    <div class="tile"><span class="tile-label">Databases</span><span class="tile-value" id="t-dbs">–</span><span class="tile-sub" id="t-dbs-sub">&nbsp;</span></div>
+    <div class="tile"><span class="tile-label">Requests</span><span class="tile-value" id="t-req">–</span><span class="tile-sub" id="t-req-sub">&nbsp;</span></div>
+  </section>
+
+  <section class="section" aria-labelledby="h-clients">
+    <div class="section-head">
+      <h2 id="h-clients">Clients</h2>
+      <span class="muted small" id="clients-note"></span>
+    </div>
+    <div id="clients" class="clients"></div>
+    <p id="unused-modules" class="muted small hint" hidden></p>
+  </section>
+
+  <section class="section" aria-labelledby="h-db">
+    <div class="section-head">
+      <h2 id="h-db">Databases</h2>
+      <span class="muted small" id="db-note"></span>
+    </div>
+    <div id="databases" class="grid"></div>
+  </section>
+</main>
+
+<footer class="footer muted small" id="footer"></footer>
+
+<!-- Create a key -->
+<dialog id="dlg-new" class="dialog" aria-labelledby="dlg-new-title">
+  <form id="form-new" class="dialog-body" novalidate>
+    <h3 id="dlg-new-title">New API key</h3>
+    <p class="muted">For client <strong id="new-client"></strong>. It works immediately — no restart.</p>
+    <label class="field">
+      <span class="field-label">Label <span class="muted">(optional)</span></span>
+      <input id="new-label" type="text" maxlength="64" placeholder="e.g. production" autocomplete="off">
+    </label>
+    <p id="new-error" class="field-error" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      <button type="submit" class="btn btn-primary" id="new-submit">Create key</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Show a new key once -->
+<dialog id="dlg-key" class="dialog" aria-labelledby="dlg-key-title">
+  <div class="dialog-body">
+    <div class="dialog-icon" aria-hidden="true">✓</div>
+    <h3 id="dlg-key-title">Key created for <span id="key-client"></span></h3>
+    <p class="muted">Copy it now — it is shown only once. Put it in the app's settings, for example <code>DATA_PROXY_KEY</code>.</p>
+    <div class="keybox"><code id="key-value"></code></div>
+    <p id="key-hint" class="hint-box" hidden>Your browser blocked copying. The key is selected: press <kbd>Ctrl</kbd> + <kbd>C</kbd>, then click Done.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary btn-wide" id="key-copy">Copy key</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Revoke a key -->
+<dialog id="dlg-revoke" class="dialog" aria-labelledby="dlg-revoke-title">
+  <div class="dialog-body">
+    <div class="dialog-icon dialog-icon-danger" aria-hidden="true">!</div>
+    <h3 id="dlg-revoke-title">Revoke this key?</h3>
+    <p>Key <strong id="revoke-name"></strong> of <strong id="revoke-client"></strong> stops working <strong>immediately</strong>. Apps still using it will get “unauthorized”.</p>
+    <p id="revoke-error" class="field-error" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      <button type="button" class="btn btn-danger" id="revoke-confirm">Revoke key</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

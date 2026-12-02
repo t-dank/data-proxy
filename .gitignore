@@ -1,0 +1,5 @@
+bin/
+/config.yaml
+data-proxy.log
+state/
+.DS_Store

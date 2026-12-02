@@ -1,0 +1,24 @@
+server:
+  listen: ":8080"
+  query_timeout: 3s
+  # tls: {cert_file: /etc/data-proxy/tls.crt, key_file: /etc/data-proxy/tls.key}
+
+# Status page: create client keys here. Login: `data-proxy reset-admin [-user name]`.
+admin:
+  listen: "0.0.0.0:9090"
+  # state_dir: /var/lib/data-proxy   # default; key hashes and the admin login are saved here
+  # allow_ips: [192.168.0.0/24]
+
+# Read-only. ${VAR} comes from the environment.
+databases:
+  main:
+    url: "postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${DB_NAME}?sslmode=prefer"
+    max_conns: 5
+
+# Which modules each client may use is set in modules/registry.go.
+clients:
+  app:
+    # allow_ips: [10.0.0.0/8]
+    # expires: 2027-12-31
+    # disabled: true
+    # rate_limit: {per_second: 20, burst: 40}   # default
