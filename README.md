@@ -93,3 +93,5 @@ deploy/           docker-compose demo files, systemd unit
 ```bash
 go test ./...
 ```
+
+## License MIT
